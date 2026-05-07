@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantarino Barber Store | Barbacena</title>
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores e Estilos Gerais */
+        :root {
+            --bg-color: #121212;
+            --bg-secondary: #1e1e1e;
+            --primary-gold: #D4AF37;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        /* Botão Padrão */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-gold);
+            color: #000;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: center; /* Centralizado para ficar bonito sem as pontas */
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            /* Fundo atualizado para puxar a imagem local (fundo-barbearia.jpg) */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('fundo-barbearia.jpg') center/cover no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-top: 100px; /* Adicionado para afastar a logo do cabeçalho */
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 40px;
+            max-width: 800px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Seções Padrão */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary-gold);
+        }
+
+        /* Sobre */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Serviços (Grid) */
+        .services-bg {
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--bg-color);
+            padding: 30px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+        }
+
+        /* Localização */
+        .location-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+        }
+
+        .location-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .map-box {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            background-color: #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Em um projeto real, adicionar um menu hambúrguer aqui */
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.2rem; }
+            section { padding: 50px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">A Barbearia</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#localizacao">Contato</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>
+            <img src="logo.png" alt="Cantarino Barber Store" style="max-width: 100%; height: auto; max-height: 350px;">
+        </h1>
+        <p>Não é Só Um Corte! É Postura! É Presença! É Respeito!</p>
+        <a href="https://sites.appbarber.com.br/barbeariacantarino" target="_blank" class="btn">Agende seu Horário</a>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <h2 class="section-title">A Barbearia</h2>
+        <div class="about-content">
+            <p>Localizada no coração de Barbacena, a Cantarino Barber Store foi feita para homens que valorizam o próprio estilo. Mais do que tesoura e navalha, oferecemos um ambiente preparado para o seu conforto, com resenha de qualidade e profissionais especialistas em estética masculina.</p>
+            <br>
+            <p>Seja para manter o alinhamento semanal ou mudar completamente o visual, aqui você encontra excelência do momento em que entra até o aperto de mão na saída.</p>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="services-bg">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <h3>Corte Clássico / Degradê</h3>
+                <p>Corte na tesoura ou máquina, alinhamento de perfil e finalização com pomada de alta qualidade.</p>
+                <div class="service-price">A consultar</div>
+            </div>
+
+            <div class="service-card">
+                <h3>Barboterapia</h3>
+                <p>Aparagem, modelagem com navalha, toalha quente e massagem facial com óleos essenciais.</p>
+                <div class="service-price">A consultar</div>
+            </div>
+
+            <div class="service-card">
+                <h3>Combo Completo</h3>
+                <p>O pacote completo para o homem moderno: Corte e Barboterapia com finalização premium.</p>
+                <div class="service-price">A consultar</div>
+            </div>
+
+            <div class="service-card">
+                <h3>Corte Infantil</h3>
+                <p>Atendimento especializado e paciente para garantir o estilo dos pequenos.</p>
+                <div class="service-price">A consultar</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="localizacao">
+        <h2 class="section-title">Onde Estamos</h2>
+        <div class="location-container">
+            <div class="location-info">
+                <h3>Centro - Barbacena</h3>
+                <p><strong>Endereço:</strong> Rua General Camara 68 - Loja A</p>
+                <p><strong>Referência:</strong> Próximo à Praça do Globo (sentido Posto Santa Barbara)</p>
+                <br>
+                <a href="https://wa.me/5532999999999" target="_blank" class="btn">WhatsApp</a>
+                <br><br>
+                <a href="https://www.instagram.com/barbeariacantarino/?hl=pt" target="_blank" class="btn">Instagram</a>
+            </div>
+            
+            <div class="map-box">
+                <!-- Iframe do Google Maps (Pronto para substituir pelo link exato de "Share Embed" do Google Maps) -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3714.28825129035!2d-43.7788487!3d-21.222384!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x98379c6d4dbd29%3A0xc3f5c9077de562c1!2sR.%20Gen.%20C%C3%A2mara%2C%2068%20-%20Centro%2C%20Barbacena%20-%20MG%2C%2036200-058!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Cantarino Barber Store. Todos os direitos reservados.</p>
+        <br>
+        <p>Desenvolvido com excelência.</p>
+    </footer>
+
+</body>
+</html>
