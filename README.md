@@ -46,4 +46,16 @@ O projeto é hospedado no **GitHub Pages** com deploy automático via repositór
 
 ## 👨‍💻 Desenvolvido por
 
-**Johnny** — [dev.johnn](https://www.instagram.com/dev.johnn/)
+**Johnny Marcos** — [GitHub](https://github.com/johnnywiick) · [LinkedIn](https://www.linkedin.com/in/johnnymarcos2013/) · [Instagram](https://www.instagram.com/dev.johnn/)
+
+---
+
+## 🔧 Como rodar localmente
+
+```bash
+git clone https://github.com/johnnywiick/cantarino-barber.git
+cd cantarino-barber
+# abra o index.html no navegador ou use um servidor estático:
+python -m http.server 5500
+# acesse http://127.0.0.1:5500
+```
